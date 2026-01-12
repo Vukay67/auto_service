@@ -1,0 +1,13 @@
+<h1>Список товаров</h1>
+
+<form action="" method="get">
+    <h3>Фильтры</h3>
+    <input type="number" placeholder="Поиск по цене" name="price">
+    <input type="text" placeholder="Компания" name="company">
+    <input type="text" placeholder="Мадель машины" name="model">
+    <button type="submit">Применить</button>
+</form>
+
+{% for item in bought_cars %}
+<p>{{ item.id }}. {{ item.company }} {{ item.model }} ({{ item.mileage }}) - {{ item.buy_price }} сом</p>
+{% endfor %}
