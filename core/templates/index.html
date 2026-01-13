@@ -3,11 +3,27 @@
 <form action="" method="get">
     <h3>Фильтры</h3>
     <input type="number" placeholder="Поиск по цене" name="price">
-    <input type="text" placeholder="Компания" name="company">
     <input type="text" placeholder="Мадель машины" name="model">
+    <select name="company">
+        <option value="" selected>Выберите Компанию</option>
+        <option value="Honda">Honda</option>
+        <option value="Toyota">Toyota</option>
+        <option value="Tesla">Tesla</option>
+        <option value="BMW">BMW</option>
+        <option value="Audi">Audi</option>
+        <option value="Mazda">Mazda</option>
+        <option value="Nissan">Nissan</option>
+        <option value="Hyundai">Hyundai</option>
+        <option value="Ford">Ford</option>
+        <option value="Volkswagen">Volkswagen</option>
+        <option value="Kia">Kia</option>
+    </select>
     <button type="submit">Применить</button>
 </form>
 
-{% for item in bought_cars %}
-<p>{{ item.id }}. {{ item.company }} {{ item.model }} ({{ item.mileage }}) - {{ item.buy_price }} сом</p>
+{% for item in cars %}
+<h3>ID: {{ item.id }} <br> Компания: {{ item.company }} <br> Модель: {{ item.model }} <br> Пробег: {{ item.mileage }}</h3>
+<img src="{{ item.image }}" width="400" height="250">
+<h3>Цена: {{ item.price }} сом</h3>
+<hr>
 {% endfor %}

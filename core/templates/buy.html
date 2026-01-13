@@ -1,0 +1,44 @@
+<h1>Покупка машины</h1>
+
+<form action="" method="post">
+{% csrf_token %}
+
+    <h3>Фильтр покупки</h3>
+    <select name="company">
+        <option value="" selected>Выберите Компанию</option>
+        <option value="Honda">Honda</option>
+        <option value="Toyota">Toyota</option>
+        <option value="Tesla">Tesla</option>
+        <option value="BMW">BMW</option>
+        <option value="Audi">Audi</option>
+        <option value="Mazda">Mazda</option>
+        <option value="Nissan">Nissan</option>
+        <option value="Hyundai">Hyundai</option>
+        <option value="Ford">Ford</option>
+        <option value="Volkswagen">Volkswagen</option>
+        <option value="Kia">Kia</option>
+    </select>
+    <input type="text" placeholder="Мадель машины" name="model">
+    <input type="text" placeholder="Цвет машины на англ" name="color">
+    <input type="number" placeholder="Поиск по цене" name="price">
+    <input type="number" placeholder="Пробег" name="mileage">
+    <button type="submit">Купить </button>
+</form>
+
+<hr>
+
+{% for item in cars %}
+<h3>ID: {{ item.id }} <br> Компания: {{ item.company }} <br> Модель: {{ item.model }} <br> Пробег: {{ item.mileage }}</h3>
+<img src="{{ item.image }}" width="400" height="250">
+<h3>Цена: {{ item.price }} сом</h3>
+<hr>
+{% endfor %}
+
+<h2>Купленные машины</h2>
+{% for p in bought_cars %}
+<h3>ID: {{ p.id }} <br> Компания: {{ p.company }} <br> Модель: {{ p.model }} <br> Пробег: {{ p.mileage }}</h3>
+<img src="{{ p.image }}" width="400" height="250">
+<h3>Цена покупки: {{ p.buy_price }} сом</h3>
+<hr>
+{% endfor %}
+
