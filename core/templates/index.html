@@ -22,8 +22,8 @@
 </form>
 
 {% for item in cars %}
-<h3>ID: {{ item.id }} <br> Компания: {{ item.company }} <br> Модель: {{ item.model }} <br> Пробег: {{ item.mileage }}</h3>
+<h3>ID: {{ item.id }} <br> Компания: {{ item.company }} <br> Модель: {{ item.model }} <br> Пробег: {{ item.mileage }} <br> Цвет:  {{ item.color }}</h3>
 <img src="{{ item.image }}" width="400" height="250">
-<h3>Цена: {{ item.price }} сом</h3>
+<h3>Цена: {{ item.price }} $</h3>
 <hr>
 {% endfor %}

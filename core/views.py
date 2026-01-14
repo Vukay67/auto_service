@@ -29,14 +29,15 @@ def main_page(request):
 def buy_page(request):
     from .data import cars, bought_cars
 
-    search_company = request.POST.get('company')
-    search_model = request.POST.get('model')
-    search_color = request.POST.get('color')
-    search_price = request.POST.get('price')
-    # search_mileage = request.GET.get('mileage')
+    if request.method == "POST":
+        search_company = request.POST.get('company')
+        search_model = request.POST.get('model')
+        search_color = request.POST.get('color')
+        search_price = request.POST.get('price')
+        search_mileage = request.POST.get('mileage')
 
     if search_price == "": search_price = None
-    # if search_mileage == "": search_mileage = None
+    if search_mileage == "": search_mileage = None
 
     if search_company is not None:
         cars = list(filter(lambda item: item['company'] == search_company, cars))    
@@ -50,27 +51,26 @@ def buy_page(request):
     if search_price is not None:
         cars = list(filter(lambda item: item['price'] == int(search_price), cars))
 
-    # if search_mileage is not None:
-    #     cars = list(filter(lambda item: item['price'] == int(search_mileage), cars))
+    if search_mileage is not None:
+        cars = list(filter(lambda item: item['price'] == int(search_mileage), cars))
 
     if request.method == "POST":
-        er = 25
-        id = f"CAR0{er + 1}"
         company = request.POST.get('company')
         model = request.POST.get('model')
         color = request.POST.get('color')
         price = request.POST.get('price')
+        mileage = request.POST.get('mileage')
 
         buy_car = {
             'id': id,
             'company': company,
             'model': model, 
             'color': color,
-            'buy_price': price
+            'buy_price': price,
+            'mileage': mileage,
         }
 
         bought_cars.append(buy_car)
-
 
     context = {
         'cars': cars,
